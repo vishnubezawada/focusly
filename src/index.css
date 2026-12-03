@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Design tokens. Components use bg-bg, text-ink, border-line, text-accent, etc. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --line: #e7e5e4;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --surface: #1b1b1b;
+    --ink: #ececec;
+    --muted: #9a9a9a;
+    --line: #2c2c2c;
+    color-scheme: dark;
+  }
+}
+
+/* The accent colour follows the current timer mode. */
+.mode-scope { --accent: #e5484d; }
+.mode-scope[data-mode="short"] { --accent: #12a594; }
+.mode-scope[data-mode="long"] { --accent: #3e63dd; }
+.mode-scope { --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
